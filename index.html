@@ -580,6 +580,9 @@
   }
   .toggle-indicator::after { width: 2px; height: 12px; }
   details.project-reveal[open] summary .toggle-indicator { transform: rotate(45deg); }
+
+  details.project-reveal[open].closing summary .toggle-indicator { transform: none; }
+  .reveal-body { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -999,6 +1002,30 @@
       });
       d.addEventListener('click', function () { d.close(); });
     })();
+  </script>
+  <script>
+    // Smooth slide open and closed
+    document.querySelectorAll('details.project-reveal').forEach(function (d) {
+      var body = d.querySelector('.reveal-body'), anim = null;
+      d.querySelector('summary').addEventListener('click', function (e) {
+        if (!body.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        e.preventDefault();
+        var opening = !d.open || d.classList.contains('closing');
+        var from = d.open ? body.getBoundingClientRect().height : 0;
+        if (anim) anim.cancel();
+        d.open = true;
+        d.classList.toggle('closing', !opening);
+        var to = opening ? body.scrollHeight : 0;
+        anim = body.animate([
+          { height: from + 'px', paddingBottom: from ? '80px' : '0px', opacity: from ? 1 : 0 },
+          { height: to + 'px', paddingBottom: opening ? '80px' : '0px', opacity: opening ? 1 : 0 }
+        ], { duration: 500, easing: 'ease-in-out' });
+        anim.onfinish = function () {
+          anim = null;
+          if (!opening) { d.open = false; d.classList.remove('closing'); }
+        };
+      });
+    });
   </script>
 </body>
 </html>
