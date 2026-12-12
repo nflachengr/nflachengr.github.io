@@ -314,6 +314,9 @@
   }
   @media (max-width: 640px) { .sub-grid { grid-template-columns: 1fr; } }
 
+  .sub-grid.three { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 640px) { .sub-grid.three { grid-template-columns: 1fr; } }
+  header.topline ~ * { scroll-margin-top: 60px; }
   .fig {
     border: 1px solid var(--panel-border);
     background: var(--panel);
@@ -325,8 +328,8 @@
   }
   .fig img {
     width: 100%;
-    height: 180px;
-    object-fit: cover;
+    height: 200px;
+    object-fit: contain;
     display: block;
     filter: saturate(1.1);
     border-bottom: 1px solid var(--panel-border);
@@ -576,7 +579,10 @@
       <span class="subtitle">Structural &amp; Vibration Analysis in Ansys — ENGR 440</span>
     </a>
 
-  </section>
+  <a class="index-entry" data-target="pi-project" href="#pi-project"><span class="title glow-outline">PI THERMAL</span><span class="subtitle">Raspberry Pi 4 Thermal Study in Ansys Discovery</span></a>
+<a class="index-entry" data-target="flow-project" href="#flow-project"><span class="title glow-outline">ENCLOSURE FLOW</span><span class="subtitle">CanaKit Airflow Analysis — SolidWorks &amp; Ansys</span></a>
+<a class="index-entry" data-target="validation-project" href="#validation-project"><span class="title glow-outline">VALIDATION #1</span><span class="subtitle">Scale Table Board on the Instron — ENGR 440</span></a>
+</section>
 
   <div class="stamp-divider">
     <svg width="110" height="70" viewBox="0 0 110 70" fill="none">
@@ -604,7 +610,7 @@
         Static and dynamic finite-element studies on a Maple table design —
         evaluating response to a 200&nbsp;lb load at four locations, the
         resulting deformation, the first three vibration mode shapes and
-        natural frequencies, and a drop test for impact response.
+        natural frequencies.
       </p>
 
       <h3 class="cs-subhead">Static Stress — 200 lb Load Cases</h3>
@@ -619,7 +625,7 @@
         </figure>
         <figure class="fig">
           <img src="images/table_center.png" alt="Von Mises stress map, 200 lb load at middle of table">
-          <figcaption><span class="fig-title">C · Middle of the table</span> Center-loaded case, showing displacement magnitude across the curved surface.</figcaption>
+          <figcaption><span class="fig-title">C · Middle of the table</span> Center-loaded case, showing how stress spreads across the tabletop.</figcaption>
         </figure>
         <figure class="fig">
           <img src="images/long_edge.png" alt="Von Mises stress map, 200 lb load at one long side">
@@ -649,22 +655,6 @@
           <img src="images/frequency_three.png" alt="Vibration mode shape map, mode 3">
           <figcaption><span class="fig-title">Mode 3</span> Third harmonic mode, completing the first three natural frequencies.</figcaption>
         </figure>
-      </div>
-
-      <h3 class="cs-subhead">Vibration Mode Animation</h3>
-      <div class="video-block">
-        <video controls poster="https://placehold.co/900x500/0A0E14/4FF2FF?text=Mode+2+Animation">
-          <source src="videos/mode2-animation.mp4" type="video/mp4">
-          Your browser does not support embedded video.
-        </video>
-        <figcaption>Animation of vibration mode 2, showing the oscillatory deflection pattern over one cycle.</figcaption>
-      </div>
-
-      <h3 class="cs-subhead">Drop Test</h3>
-      <div class="drop-test-note">
-        Add your drop-test screenshot or clip here once exported from SolidWorks.
-        Swap this note for a <code>&lt;figure class="fig"&gt;</code> image block or
-        another <code>.video-block</code>, matching the pattern above.
       </div>
 
       <a class="back-link" href="#index">← Back to Index</a>
@@ -709,7 +699,7 @@
         </figure>
         <figure class="fig">
           <img src="images/Center_Ansys.png" alt="Von Mises stress map, 200 lb load at middle of table">
-          <figcaption><span class="fig-title">C · Middle of the table</span> Center-loaded case, showing displacement magnitude across the curved surface.</figcaption>
+          <figcaption><span class="fig-title">C · Middle of the table</span> Center-loaded case, showing how stress spreads across the tabletop.</figcaption>
         </figure>
         <figure class="fig">
           <img src="images/LongEnd_Ansys.png" alt="Von Mises stress map, 200 lb load at one long side">
@@ -743,7 +733,7 @@
 
       <h3 class="cs-subhead">Vibration Mode Animation</h3>
       <div class="video-block">
-        <video controls poster="videos/Tableau de'Rodekohr 2 - Ansys - Ansys Discovery Enterprise 2026-10-23 18-13-31.mp4">
+        <video controls>
           <source src="videos/Tableau de'Rodekohr 2 - Ansys - Ansys Discovery Enterprise 2026-10-23 18-13-31.mp4" type="video/mp4">
           Your browser does not support embedded video.
         </video>
@@ -751,13 +741,8 @@
       </div>
 
       <h3 class="cs-subhead">Drop Test</h3>
-      <div class="drop-test-note">
-        Add your drop-test screenshot or clip here once exported from Ansys.
-        Swap this note for a <code>&lt;figure class="fig"&gt;</code> image block or
-        another <code>.video-block</code>, matching the pattern above.
-      </div>
-
-      <a class="back-link" href="#index">← Back to Index</a>
+<div class="sub-grid"><figure class="fig"><img src="images/DropTest_Ansys.png" alt="Ansys drop test result"><figcaption><span class="fig-title">Drop test</span>Displacement under a 100 m/s² acceleration load.</figcaption></figure></div>
+<a class="back-link" href="#index">← Back to Index</a>
     </div>
   </details>
 
@@ -766,6 +751,89 @@
     author. Reproduction for academic reference is welcomed; unauthorized
     claim of original authorship is not.
   </div>
+
+<details class="project-reveal" id="pi-project">
+<summary><div class="kicker">Ansys Discovery · Thermal</div><h2 class="glow-fill">Raspberry Pi 4 Thermal Analysis</h2><div class="meta-line">Transient Thermal Study · Anderson University</div><div class="toggle-indicator">+</div><div class="toggle-hint">Click to expand</div></summary>
+<div class="reveal-body"><p class="desc">A thermal study of a Raspberry Pi 4 Model B with the RAM, CPU and USB hub held at 150&nbsp;°F, run until the board reached equilibrium.</p>
+<h3 class="cs-subhead">Setup</h3>
+<div class="sub-grid">
+<figure class="fig"><a href="images/pi_setup.jpg" target="_blank"><img src="images/pi_setup.jpg" alt="Materials &amp; conditions" loading="lazy"></a><figcaption><span class="fig-title">Materials &amp; conditions</span>22 °C initial temperature, default convection of 10 W/m²·°C, 65.6 °C (150 °F) heat sources.</figcaption></figure>
+<figure class="fig"><a href="images/pi_initial.jpg" target="_blank"><img src="images/pi_initial.jpg" alt="Initial condition" loading="lazy"></a><figcaption><span class="fig-title">Initial condition</span>Only the three ICs are hot at the start of the study.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">Result</h3>
+<div class="sub-grid">
+<figure class="fig"><a href="images/pi_equilibrium.jpg" target="_blank"><img src="images/pi_equilibrium.jpg" alt="Equilibrium" loading="lazy"></a><figcaption><span class="fig-title">Equilibrium</span>Heat stays mostly in the components directly next to the ICs; the rest of the board remains cool.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">Timelapse</h3>
+<figure class="video-block"><video controls preload="metadata"><source src="videos/pi_timelapse.mp4" type="video/mp4"></video><figcaption>Heat spreading over time until equilibrium.</figcaption></figure>
+<a class="back-link" href="#index">← Back to Index</a></div>
+</details>
+
+<details class="project-reveal" id="flow-project">
+<summary><div class="kicker">Ansys Discovery · Fluids</div><h2 class="glow-fill">CanaKit Enclosure Airflow Analysis</h2><div class="meta-line">SolidWorks Modeling · Ansys Fluid Flow</div><div class="toggle-indicator">+</div><div class="toggle-hint">Click to expand</div></summary>
+<div class="reveal-body"><p class="desc">I measured the physical CanaKit box, modeled it in SolidWorks, then set materials in Ansys and studied airflow through its three holes.</p>
+<h3 class="cs-subhead">CAD Model</h3>
+<div class="sub-grid">
+<figure class="fig"><a href="images/flow_model.jpg" target="_blank"><img src="images/flow_model.jpg" alt="CanaKit enclosure" loading="lazy"></a><figcaption><span class="fig-title">CanaKit enclosure</span>Modeled in SolidWorks from measurements of the physical box, assembled with a Pi 4 model, with port cutouts, vent holes and a raspberry logo.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">Flow Videos</h3>
+<figure class="video-block"><video controls preload="metadata"><source src="videos/flow_particles.mp4" type="video/mp4"></video><figcaption>Particle flow through the CanaKit box, without the Pi 4.</figcaption></figure>
+<figure class="video-block"><video controls preload="metadata"><source src="videos/flow_streamlines.mp4" type="video/mp4"></video><figcaption>Streamline view of the flow.</figcaption></figure>
+<h3 class="cs-subhead">Particles</h3>
+<div class="sub-grid three">
+<figure class="fig"><a href="images/flow_particles_1.jpg" target="_blank"><img src="images/flow_particles_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Particles view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_particles_2.jpg" target="_blank"><img src="images/flow_particles_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Particles view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_particles_3.jpg" target="_blank"><img src="images/flow_particles_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Particles view.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">Streamlines</h3>
+<div class="sub-grid three">
+<figure class="fig"><a href="images/flow_streamlines_1.jpg" target="_blank"><img src="images/flow_streamlines_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Streamlines view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_streamlines_2.jpg" target="_blank"><img src="images/flow_streamlines_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Streamlines view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_streamlines_3.jpg" target="_blank"><img src="images/flow_streamlines_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Streamlines view.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">Contours</h3>
+<div class="sub-grid three">
+<figure class="fig"><a href="images/flow_contours_1.jpg" target="_blank"><img src="images/flow_contours_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Contours view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_contours_2.jpg" target="_blank"><img src="images/flow_contours_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Contours view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_contours_3.jpg" target="_blank"><img src="images/flow_contours_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Contours view.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">Field Direction</h3>
+<div class="sub-grid three">
+<figure class="fig"><a href="images/flow_direction_1.jpg" target="_blank"><img src="images/flow_direction_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Field Direction view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_direction_2.jpg" target="_blank"><img src="images/flow_direction_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Field Direction view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_direction_3.jpg" target="_blank"><img src="images/flow_direction_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Field Direction view.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">Airflow</h3>
+<div class="sub-grid three">
+<figure class="fig"><a href="images/flow_airflow_1.jpg" target="_blank"><img src="images/flow_airflow_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Airflow view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_airflow_2.jpg" target="_blank"><img src="images/flow_airflow_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Airflow view.</figcaption></figure>
+<figure class="fig"><a href="images/flow_airflow_3.jpg" target="_blank"><img src="images/flow_airflow_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Airflow view.</figcaption></figure>
+</div>
+<a class="back-link" href="#index">← Back to Index</a></div>
+</details>
+
+<details class="project-reveal" id="validation-project">
+<summary><div class="kicker">Physical Testing · Instron</div><h2 class="glow-fill">Validation #1: Table Board at Scale</h2><div class="meta-line">ENGR 440 · Dr. Rodekohr · 11/13/2026</div><div class="toggle-indicator">+</div><div class="toggle-hint">Click to expand</div></summary>
+<div class="reveal-body"><p class="desc">To check the SolidWorks and Ansys results, I built a 1/6-scale model of the table’s center board and support and loaded it on an Instron to about 5.55&nbsp;lbf (1/36 of 200&nbsp;lbf).</p>
+<h3 class="cs-subhead">Building the Test Piece</h3>
+<div class="sub-grid">
+<figure class="fig"><a href="images/val_parts.jpg" target="_blank"><img src="images/val_parts.jpg" alt="Cut parts" loading="lazy"></a><figcaption><span class="fig-title">Cut parts</span>Scrap stock cut on the miter and table saws.</figcaption></figure>
+<figure class="fig"><a href="images/val_assembled.jpg" target="_blank"><img src="images/val_assembled.jpg" alt="Glued assembly" loading="lazy"></a><figcaption><span class="fig-title">Glued assembly</span>Support glued only where the dovetail sits on the real table.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">Test</h3>
+<div class="sub-grid">
+<figure class="fig"><a href="images/val_instron.jpg" target="_blank"><img src="images/val_instron.jpg" alt="Instron setup" loading="lazy"></a><figcaption><span class="fig-title">Instron setup</span>Center loading of the scale board.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">Data</h3>
+<div class="sub-grid">
+<figure class="fig"><a href="images/val_data.jpg" target="_blank"><img src="images/val_data.jpg" alt="Measured" loading="lazy"></a><figcaption><span class="fig-title">Measured</span>Max displacement 0.0245 in on the scale model.</figcaption></figure>
+<figure class="fig"><a href="images/val_sim.jpg" target="_blank"><img src="images/val_sim.jpg" alt="Simulated" loading="lazy"></a><figcaption><span class="fig-title">Simulated</span>Max displacement 0.00491 in on the full-size table.</figcaption></figure>
+</div>
+<h3 class="cs-subhead">What I Learned</h3>
+<p class="desc">The results did not agree. Scaled to full size, the test implies 0.147&nbsp;in of deflection, nearly 3000% error. Likely causes: a glued joint much weaker than the dovetail and peg supports, a different load distribution, and losing the support of the neighboring boards, probably the largest factor. A simulation is only as trustworthy as the physical analogue used to check it.</p>
+<div class="resume-actions" style="margin-top:20px"><a href="docs/validation_report.pdf" target="_blank">Read Full Report</a></div>
+<a class="back-link" href="#index">← Back to Index</a></div>
+</details>
 
   <!-- ============================================= -->
   <!-- ACHIEVEMENTS / BADGES (Always visible) -->
@@ -778,12 +846,17 @@
 
     <div class="badge-grid">
       <div class="badge-card">
-        <img src="Thermal_management_badge.png">
+        <img src="images/Fluid_flow_sim_badge.png" alt="Fluid Flow Simulation badge">
+        <h3>Fluid Flow Simulation Using Ansys Discovery</h3>
+        <p class="badge-meta">Course Completion</p>
+      </div>
+      <div class="badge-card">
+        <img src="images/Thermal_management_badge.png" alt="Thermal Management of CPUs badge">
         <h3>Thermal Management of CPUs</h3>
         <p class="badge-meta">Course Completion · Oct 29, 2026</p>
       </div>
       <div class="badge-card">
-        <img src="Structural_sim_badge.png">
+        <img src="images/Structural_sim_badge.png" alt="Structural Simulation badge">
         <h3>Structural Simulation Using Ansys Discovery</h3>
         <p class="badge-meta">Course Completion · Oct 04, 2026</p>
       </div>
@@ -805,10 +878,10 @@
     <div class="reveal-body">
       <p class="desc">Extra info that doesn't fit under a project: interests, activities, tools, and anything else.</p>
       <ul class="misc-list">
-        <li><strong>Topic one</strong> Short detail goes here.</li>
-        <li><strong>Topic two</strong> Short detail goes here.</li>
-        <li><strong>Topic three</strong> Short detail goes here.</li>
-      </ul>
+<li><strong>Work</strong> Manufacturing Engineering Co-op at DRT Aerospace, May 2026 to present.</li>
+<li><strong>Tools</strong> SolidWorks, Ansys Discovery, Fusion 360, MATLAB, Python, Excel, GD&amp;T.</li>
+<li><strong>Activities</strong> ASME member, Congressional Award (Bronze), cello.</li>
+</ul>
       <a class="back-link" href="#index">← Back to Index</a>
     </div>
   </details>
@@ -848,7 +921,7 @@
   <!-- FOOTER -->
   <!-- ============================================= -->
   <footer id="contact">
-    <p>ns.flachman@gmail.com — <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p>ns.flachman@gmail.com — <a href="https://www.linkedin.com/in/nathan-flachman" target="_blank" rel="noopener">LinkedIn</a></p>
     <p class="legal">
       The events, characters, and logos depicted on this page are the
       real academic and personal work of Nathan Flachman.
