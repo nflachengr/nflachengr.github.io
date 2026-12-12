@@ -281,9 +281,6 @@
     box-shadow: 0 0 10px rgba(79,242,255,0.4);
     transition: transform 0.25s ease;
   }
-  details.project-reveal[open] summary .toggle-indicator {
-    transform: rotate(45deg);
-  }
 
   .toggle-hint {
     font-size: 10px;
@@ -532,6 +529,25 @@
     color: var(--neon-blue-dim);
     text-transform: uppercase;
   }
+
+  /* CRT: still scanlines + curved-glass illusion (overlays only, never block clicks) */
+  body::before {
+    background: repeating-linear-gradient(to bottom,
+      rgba(79,242,255,0.05) 0 1px, rgba(0,0,0,0.18) 1px 2px, transparent 2px 4px);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 6px;
+    pointer-events: none;
+    z-index: 1000;
+    border-radius: 4% / 6%;
+    background: radial-gradient(ellipse at center,
+      rgba(79,242,255,0.035) 0%, transparent 55%, rgba(0,0,0,0.55) 100%);
+    box-shadow: 0 0 0 100vmax #000,
+      inset 0 0 90px rgba(0,0,0,0.9),
+      inset 0 0 4px rgba(79,242,255,0.35);
+  }
 </style>
 </head>
 <body>
@@ -757,15 +773,15 @@
 <div class="reveal-body"><p class="desc">A thermal study of a Raspberry Pi 4 Model B with the RAM, CPU and USB hub held at 150&nbsp;°F, run until the board reached equilibrium.</p>
 <h3 class="cs-subhead">Setup</h3>
 <div class="sub-grid">
-<figure class="fig"><a href="images/pi_setup.jpg" target="_blank"><img src="images/pi_setup.jpg" alt="Materials &amp; conditions" loading="lazy"></a><figcaption><span class="fig-title">Materials &amp; conditions</span>22 °C initial temperature, default convection of 10 W/m²·°C, 65.6 °C (150 °F) heat sources.</figcaption></figure>
-<figure class="fig"><a href="images/pi_initial.jpg" target="_blank"><img src="images/pi_initial.jpg" alt="Initial condition" loading="lazy"></a><figcaption><span class="fig-title">Initial condition</span>Only the three ICs are hot at the start of the study.</figcaption></figure>
+<figure class="fig"><a href="images/initial_pi_conditions.png" target="_blank"><img src="images/initial_pi_conditions.png" alt="Materials &amp; conditions" loading="lazy"></a><figcaption><span class="fig-title">Materials &amp; conditions</span>22 °C initial temperature, default convection of 10 W/m²·°C, 65.6 °C (150 °F) heat sources.</figcaption></figure>
+<figure class="fig"><a href="images/pi_initial.png" target="_blank"><img src="images/pi_initial.png" alt="Pi 4 model" loading="lazy"></a><figcaption><span class="fig-title">Model</span>The simplified Pi 4 model used in the study.</figcaption></figure>
 </div>
 <h3 class="cs-subhead">Result</h3>
 <div class="sub-grid">
-<figure class="fig"><a href="images/pi_equilibrium.jpg" target="_blank"><img src="images/pi_equilibrium.jpg" alt="Equilibrium" loading="lazy"></a><figcaption><span class="fig-title">Equilibrium</span>Heat stays mostly in the components directly next to the ICs; the rest of the board remains cool.</figcaption></figure>
+<figure class="fig"><a href="images/pi_equilibrium.png" target="_blank"><img src="images/pi_equilibrium.png" alt="Equilibrium" loading="lazy"></a><figcaption><span class="fig-title">Equilibrium</span>Heat stays mostly in the components directly next to the ICs; the rest of the board remains cool.</figcaption></figure>
 </div>
 <h3 class="cs-subhead">Timelapse</h3>
-<figure class="video-block"><video controls preload="metadata"><source src="videos/pi_timelapse.mp4" type="video/mp4"></video><figcaption>Heat spreading over time until equilibrium.</figcaption></figure>
+<figure class="video-block"><video controls preload="metadata"><source src="videos/Flachman_pi_analysis_video.mp4" type="video/mp4"></video><figcaption>Heat spreading over time until equilibrium.</figcaption></figure>
 <a class="back-link" href="#index">← Back to Index</a></div>
 </details>
 
@@ -774,40 +790,15 @@
 <div class="reveal-body"><p class="desc">I measured the physical CanaKit box, modeled it in SolidWorks, then set materials in Ansys and studied airflow through its three holes.</p>
 <h3 class="cs-subhead">CAD Model</h3>
 <div class="sub-grid">
-<figure class="fig"><a href="images/flow_model.jpg" target="_blank"><img src="images/flow_model.jpg" alt="CanaKit enclosure" loading="lazy"></a><figcaption><span class="fig-title">CanaKit enclosure</span>Modeled in SolidWorks from measurements of the physical box, assembled with a Pi 4 model, with port cutouts, vent holes and a raspberry logo.</figcaption></figure>
+<figure class="fig"><a href="images/canakit_assembly.png" target="_blank"><img src="images/canakit_assembly.png" alt="CanaKit enclosure" loading="lazy"></a><figcaption><span class="fig-title">CanaKit enclosure</span>Modeled in SolidWorks from measurements of the physical box, assembled with a Pi 4 model, with port cutouts, vent holes and a raspberry logo.</figcaption></figure>
 </div>
 <h3 class="cs-subhead">Flow Videos</h3>
-<figure class="video-block"><video controls preload="metadata"><source src="videos/flow_particles.mp4" type="video/mp4"></video><figcaption>Particle flow through the CanaKit box, without the Pi 4.</figcaption></figure>
-<figure class="video-block"><video controls preload="metadata"><source src="videos/flow_streamlines.mp4" type="video/mp4"></video><figcaption>Streamline view of the flow.</figcaption></figure>
-<h3 class="cs-subhead">Particles</h3>
-<div class="sub-grid three">
-<figure class="fig"><a href="images/flow_particles_1.jpg" target="_blank"><img src="images/flow_particles_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Particles view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_particles_2.jpg" target="_blank"><img src="images/flow_particles_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Particles view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_particles_3.jpg" target="_blank"><img src="images/flow_particles_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Particles view.</figcaption></figure>
-</div>
-<h3 class="cs-subhead">Streamlines</h3>
-<div class="sub-grid three">
-<figure class="fig"><a href="images/flow_streamlines_1.jpg" target="_blank"><img src="images/flow_streamlines_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Streamlines view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_streamlines_2.jpg" target="_blank"><img src="images/flow_streamlines_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Streamlines view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_streamlines_3.jpg" target="_blank"><img src="images/flow_streamlines_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Streamlines view.</figcaption></figure>
-</div>
-<h3 class="cs-subhead">Contours</h3>
-<div class="sub-grid three">
-<figure class="fig"><a href="images/flow_contours_1.jpg" target="_blank"><img src="images/flow_contours_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Contours view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_contours_2.jpg" target="_blank"><img src="images/flow_contours_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Contours view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_contours_3.jpg" target="_blank"><img src="images/flow_contours_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Contours view.</figcaption></figure>
-</div>
-<h3 class="cs-subhead">Field Direction</h3>
-<div class="sub-grid three">
-<figure class="fig"><a href="images/flow_direction_1.jpg" target="_blank"><img src="images/flow_direction_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Field Direction view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_direction_2.jpg" target="_blank"><img src="images/flow_direction_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Field Direction view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_direction_3.jpg" target="_blank"><img src="images/flow_direction_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Field Direction view.</figcaption></figure>
-</div>
-<h3 class="cs-subhead">Airflow</h3>
-<div class="sub-grid three">
-<figure class="fig"><a href="images/flow_airflow_1.jpg" target="_blank"><img src="images/flow_airflow_1.jpg" alt="Hole 1" loading="lazy"></a><figcaption><span class="fig-title">Hole 1</span>Airflow view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_airflow_2.jpg" target="_blank"><img src="images/flow_airflow_2.jpg" alt="Hole 2" loading="lazy"></a><figcaption><span class="fig-title">Hole 2</span>Airflow view.</figcaption></figure>
-<figure class="fig"><a href="images/flow_airflow_3.jpg" target="_blank"><img src="images/flow_airflow_3.jpg" alt="Hole 3" loading="lazy"></a><figcaption><span class="fig-title">Hole 3</span>Airflow view.</figcaption></figure>
+<figure class="video-block"><video controls preload="metadata"><source src="videos/particle%20flow.mp4" type="video/mp4"></video><figcaption>Particle flow through the CanaKit box, without the Pi 4.</figcaption></figure>
+<figure class="video-block"><video controls preload="metadata"><source src="videos/streamline%20flow.mp4" type="video/mp4"></video><figcaption>Streamline view of the flow.</figcaption></figure>
+<h3 class="cs-subhead">Key Results</h3>
+<div class="sub-grid">
+<figure class="fig"><a href="images/flow_airflow_1.jpg" target="_blank"><img src="images/flow_airflow_1.jpg" alt="Airflow" loading="lazy"></a><figcaption><span class="fig-title">Airflow</span>Streamlines showing how air moves through the enclosure.</figcaption></figure>
+<figure class="fig"><a href="images/flow_contours_1.jpg" target="_blank"><img src="images/flow_contours_1.jpg" alt="Contours" loading="lazy"></a><figcaption><span class="fig-title">Contours</span>Contour view of the flow across the enclosure.</figcaption></figure>
 </div>
 <a class="back-link" href="#index">← Back to Index</a></div>
 </details>
@@ -817,21 +808,20 @@
 <div class="reveal-body"><p class="desc">To check the SolidWorks and Ansys results, I built a 1/6-scale model of the table’s center board and support and loaded it on an Instron to about 5.55&nbsp;lbf (1/36 of 200&nbsp;lbf).</p>
 <h3 class="cs-subhead">Building the Test Piece</h3>
 <div class="sub-grid">
-<figure class="fig"><a href="images/val_parts.jpg" target="_blank"><img src="images/val_parts.jpg" alt="Cut parts" loading="lazy"></a><figcaption><span class="fig-title">Cut parts</span>Scrap stock cut on the miter and table saws.</figcaption></figure>
-<figure class="fig"><a href="images/val_assembled.jpg" target="_blank"><img src="images/val_assembled.jpg" alt="Glued assembly" loading="lazy"></a><figcaption><span class="fig-title">Glued assembly</span>Support glued only where the dovetail sits on the real table.</figcaption></figure>
+<figure class="fig"><a href="images/table_model_parts.jpg" target="_blank"><img src="images/table_model_parts.jpg" alt="Cut parts" loading="lazy"></a><figcaption><span class="fig-title">Cut parts</span>Scrap stock cut on the miter and table saws.</figcaption></figure>
+<figure class="fig"><a href="images/glued_table_model.jpg" target="_blank"><img src="images/glued_table_model.jpg" alt="Glued assembly" loading="lazy"></a><figcaption><span class="fig-title">Glued assembly</span>Support glued only where the dovetail sits on the real table.</figcaption></figure>
 </div>
 <h3 class="cs-subhead">Test</h3>
 <div class="sub-grid">
-<figure class="fig"><a href="images/val_instron.jpg" target="_blank"><img src="images/val_instron.jpg" alt="Instron setup" loading="lazy"></a><figcaption><span class="fig-title">Instron setup</span>Center loading of the scale board.</figcaption></figure>
+<figure class="fig"><a href="images/instron_setup.jpg" target="_blank"><img src="images/instron_setup.jpg" alt="Instron setup" loading="lazy"></a><figcaption><span class="fig-title">Instron setup</span>Center loading of the scale board.</figcaption></figure>
 </div>
 <h3 class="cs-subhead">Data</h3>
 <div class="sub-grid">
-<figure class="fig"><a href="images/val_data.jpg" target="_blank"><img src="images/val_data.jpg" alt="Measured" loading="lazy"></a><figcaption><span class="fig-title">Measured</span>Max displacement 0.0245 in on the scale model.</figcaption></figure>
-<figure class="fig"><a href="images/val_sim.jpg" target="_blank"><img src="images/val_sim.jpg" alt="Simulated" loading="lazy"></a><figcaption><span class="fig-title">Simulated</span>Max displacement 0.00491 in on the full-size table.</figcaption></figure>
+<figure class="fig"><a href="images/real_data.png" target="_blank"><img src="images/real_data.png" alt="Measured" loading="lazy"></a><figcaption><span class="fig-title">Measured</span>Max displacement 0.0245 in on the scale model.</figcaption></figure>
+<figure class="fig"><a href="images/simulated_data.png" target="_blank"><img src="images/simulated_data.png" alt="Simulated" loading="lazy"></a><figcaption><span class="fig-title">Simulated</span>Max displacement 0.00491 in on the full-size table.</figcaption></figure>
 </div>
 <h3 class="cs-subhead">What I Learned</h3>
 <p class="desc">The results did not agree. Scaled to full size, the test implies 0.147&nbsp;in of deflection, nearly 3000% error. Likely causes: a glued joint much weaker than the dovetail and peg supports, a different load distribution, and losing the support of the neighboring boards, probably the largest factor. A simulation is only as trustworthy as the physical analogue used to check it.</p>
-<div class="resume-actions" style="margin-top:20px"><a href="docs/validation_report.pdf" target="_blank">Read Full Report</a></div>
 <a class="back-link" href="#index">← Back to Index</a></div>
 </details>
 
