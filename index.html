@@ -27,7 +27,7 @@
     --hairline: #102129;
 
     --text: #EDF8FC;
-    --muted: #5E7E88;
+    --muted: #9BBBC5;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -505,7 +505,7 @@
     margin: 20px auto 0;
     font-size: 10.5px;
     line-height: 1.7;
-    color: #384F57;
+    color: #6F8C95;
   }
   footer .refno {
     margin-top: 18px;
@@ -543,6 +543,43 @@
   }
   @keyframes scan-drift { from { transform: translateY(0); } to { transform: translateY(6px); } }
   @media (prefers-reduced-motion: reduce) { .scanlines { animation: none; } }
+
+  /* Back-to-top button: chamfered like the stamp dividers */
+  .to-top {
+    position: fixed; right: 32px; bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    z-index: 998; width: 56px; height: 56px; padding: 1px; border: 0; cursor: pointer;
+    background: var(--neon-blue);
+    clip-path: polygon(28% 0, 72% 0, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0 72%, 0 28%);
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity .25s, transform .25s, visibility .25s;
+  }
+  .to-top span {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 100%; height: 100%; background: var(--panel); clip-path: inherit;
+    color: var(--neon-blue); font: 600 9px/1.5 'IBM Plex Mono', monospace; letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--neon-blue);
+  }
+  .to-top.show { opacity: 1; visibility: visible; transform: none; }
+  .to-top:hover span, .to-top:focus-visible span { background: #10303a; color: var(--neon-blue-bright); }
+
+  /* Click to enlarge */
+  .fig img { cursor: zoom-in; }
+  dialog.zoom {
+    margin: auto; padding: 8px; max-width: 96vw; max-height: 96vh; cursor: zoom-out;
+    background: var(--panel); border: 1px solid var(--neon-blue);
+    box-shadow: 0 0 24px rgba(79,242,255,0.35);
+  }
+  dialog.zoom::backdrop { background: rgba(0,0,0,0.9); }
+  dialog.zoom img { display: block; max-width: calc(96vw - 18px); max-height: calc(96vh - 18px); }
+
+  /* Plus drawn with two bars so it is exactly centered; rotates into an x */
+  .toggle-indicator { position: relative; transition: transform .35s ease; }
+  .toggle-indicator::before, .toggle-indicator::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 12px; height: 2px; background: currentColor; transform: translate(-50%, -50%);
+  }
+  .toggle-indicator::after { width: 2px; height: 12px; }
+  details.project-reveal[open] summary .toggle-indicator { transform: rotate(45deg); }
 </style>
 </head>
 <body>
@@ -613,7 +650,7 @@
       <div class="kicker">SolidWorks Simulation</div>
       <h2 class="glow-fill">Table Structural &amp; Vibration Analysis in SolidWorks</h2>
       <div class="meta-line">ENGR 440 · Anderson University · Material: Maple · 9/14/2026</div>
-      <div class="toggle-indicator">+</div>
+      <div class="toggle-indicator" aria-hidden="true"></div>
       <div class="toggle-hint">Click to expand</div>
     </summary>
 
@@ -687,7 +724,7 @@
       <div class="kicker">Ansys Simulation</div>
       <h2 class="glow-fill">Table Structural &amp; Vibration Analysis in Ansys</h2>
       <div class="meta-line">ENGR 440 · Anderson University · Material: Maple</div>
-      <div class="toggle-indicator">+</div>
+      <div class="toggle-indicator" aria-hidden="true"></div>
       <div class="toggle-hint">Click to expand</div>
     </summary>
 
@@ -765,7 +802,7 @@
   </div>
 
 <details class="project-reveal" id="pi-project">
-<summary><div class="kicker">Ansys Discovery · Thermal</div><h2 class="glow-fill">Raspberry Pi 4 Thermal Analysis</h2><div class="meta-line">Transient Thermal Study · Anderson University</div><div class="toggle-indicator">+</div><div class="toggle-hint">Click to expand</div></summary>
+<summary><div class="kicker">Ansys Discovery · Thermal</div><h2 class="glow-fill">Raspberry Pi 4 Thermal Analysis</h2><div class="meta-line">Transient Thermal Study · Anderson University</div><div class="toggle-indicator" aria-hidden="true"></div><div class="toggle-hint">Click to expand</div></summary>
 <div class="reveal-body"><p class="desc">A thermal study of a Raspberry Pi 4 Model B with the RAM, CPU and USB hub held at 150&nbsp;°F, run until the board reached equilibrium.</p>
 <h3 class="cs-subhead">Setup</h3>
 <div class="sub-grid">
@@ -782,7 +819,7 @@
 </details>
 
 <details class="project-reveal" id="flow-project">
-<summary><div class="kicker">Ansys Discovery · Fluids</div><h2 class="glow-fill">CanaKit Enclosure Airflow Analysis</h2><div class="meta-line">SolidWorks Modeling · Ansys Fluid Flow</div><div class="toggle-indicator">+</div><div class="toggle-hint">Click to expand</div></summary>
+<summary><div class="kicker">Ansys Discovery · Fluids</div><h2 class="glow-fill">CanaKit Enclosure Airflow Analysis</h2><div class="meta-line">SolidWorks Modeling · Ansys Fluid Flow</div><div class="toggle-indicator" aria-hidden="true"></div><div class="toggle-hint">Click to expand</div></summary>
 <div class="reveal-body"><p class="desc">I measured the physical CanaKit box, modeled it in SolidWorks, then set materials in Ansys and studied airflow through its three holes.</p>
 <h3 class="cs-subhead">CAD Model</h3>
 <div class="sub-grid">
@@ -800,7 +837,7 @@
 </details>
 
 <details class="project-reveal" id="validation-project">
-<summary><div class="kicker">Physical Testing · Instron</div><h2 class="glow-fill">Validation #1: Table Board at Scale</h2><div class="meta-line">ENGR 440 · Dr. Rodekohr · 11/13/2026</div><div class="toggle-indicator">+</div><div class="toggle-hint">Click to expand</div></summary>
+<summary><div class="kicker">Physical Testing · Instron</div><h2 class="glow-fill">Validation #1: Table Board at Scale</h2><div class="meta-line">ENGR 440 · Dr. Rodekohr · 11/13/2026</div><div class="toggle-indicator" aria-hidden="true"></div><div class="toggle-hint">Click to expand</div></summary>
 <div class="reveal-body"><p class="desc">To check the SolidWorks and Ansys results, I built a 1/6-scale model of the table’s center board and support and loaded it on an Instron to about 5.55&nbsp;lbf (1/36 of 200&nbsp;lbf).</p>
 <h3 class="cs-subhead">Building the Test Piece</h3>
 <div class="sub-grid">
@@ -857,7 +894,7 @@
       <div class="kicker">Miscellaneous</div>
       <h2 class="glow-outline">Miscellaneous</h2>
       <div class="meta-line">Everything else worth knowing</div>
-      <div class="toggle-indicator">+</div>
+      <div class="toggle-indicator" aria-hidden="true"></div>
       <div class="toggle-hint">Click to expand</div>
     </summary>
 
@@ -932,15 +969,36 @@
         var indicator = d.querySelector('.toggle-indicator');
         var hint = d.querySelector('.toggle-hint');
         if (d.open) {
-          indicator.textContent = '×';
           hint.textContent = 'Click to collapse';
         } else {
-          indicator.textContent = '+';
           hint.textContent = 'Click to expand';
         }
       });
     });
   </script>
 
+  <button class="to-top" type="button" aria-label="Back to top"><span>▲<br>TOP</span></button>
+  <script>
+    (function () {
+      var b = document.querySelector('.to-top');
+      function update() { b.classList.toggle('show', window.scrollY > 300); }
+      window.addEventListener('scroll', update, { passive: true });
+      b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      update();
+    })();
+  </script>
+  <dialog class="zoom" aria-label="Enlarged image (click or press Esc to close)"><img alt=""></dialog>
+  <script>
+    (function () {
+      var d = document.querySelector('dialog.zoom'), big = d.querySelector('img');
+      function show(img) { big.src = img.src; big.alt = img.alt; d.showModal(); }
+      document.querySelectorAll('.fig img').forEach(function (img) {
+        img.tabIndex = 0;
+        img.addEventListener('click', function (e) { e.preventDefault(); show(img); });
+        img.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); show(img); } });
+      });
+      d.addEventListener('click', function () { d.close(); });
+    })();
+  </script>
 </body>
 </html>
